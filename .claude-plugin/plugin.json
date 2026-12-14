@@ -1,0 +1,1 @@
+{ "name": "chat-brain", "version": "0.1.0", "description": "Draws the conversation as a floating galaxy: requests, files and tools, coloured by area and tied by use and by code", "types": "./types/index.d.ts" }

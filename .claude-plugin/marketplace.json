@@ -1,0 +1,5 @@
+{
+  "name": "chat-brain",
+  "owner": { "name": "yairai4290-cyber" },
+  "plugins": [{ "name": "chat-brain", "source": "./" }]
+}
