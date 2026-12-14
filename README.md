@@ -38,3 +38,7 @@ The galaxy appears when a conversation starts. The button above the prompt, or `
 ## Privacy
 
 `brain.py` reads the conversation's transcript, and file names, imports and the first lines of the files it touched, on your computer. It only reads, and it opens no network connection. What the `recall` tool finds goes to Claude as part of the conversation. Files whose names look like keys, tokens or passwords are left out of the map.
+
+## License
+
+[MIT](LICENSE)
