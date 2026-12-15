@@ -131,7 +131,7 @@ export const brain = (wide: Graph, picked: string | null, isTall = false, isBehi
       const lit = isOn && (a === picked || b === picked)
       const color = colorOf(graph, nodeOf(graph, b)!)
 
-      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${(lit ? 1.6 : 0.7) * thin}" opacity="${lit ? 0.95 : isOn ? 0.08 : 0.38}"${kind === 'code' ? ' stroke-dasharray="3 2"' : ''}>${float('y1', y1, a)}${float('y2', y2, b)}</line>`
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${(lit ? 1.6 : 0.7) * thin}" opacity="${lit ? 0.95 : isOn ? 0.08 : 0.38}"${kind === 'code' ? ' stroke-dasharray="3 2"' : ''}>${isBehind ? '' : float('y1', y1, a) + float('y2', y2, b)}</line>`
     })
 
   // The card under the pointer. All cards come after all dots, so none is covered.
@@ -169,7 +169,7 @@ export const brain = (wide: Graph, picked: string | null, isTall = false, isBehi
         ? `<rect x="${x - r * 0.75}" y="${y - r * 0.75}" width="${r * 1.5}" height="${r * 1.5}" transform="rotate(45 ${x} ${y})" fill="${color}"/>`
         : `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
 
-      return `<g class="n"${isBehind ? '' : ` id="n${i}"`} opacity="${isOn && !near.has(n.id) ? 0.2 : 1}"><animateTransform attributeName="transform" type="translate" values="0 0;0 ${LIFT};0 0;0 -${LIFT};0 0" ${pace(n.id)}/>${isBehind ? '' : `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="transparent"/>`}${shape}${n.id === picked ? `<circle cx="${x}" cy="${y}" r="${r + 3}" fill="none" stroke="${TOPIC}" stroke-width="1.2"/>` : ''}${isBehind || !named ? '' : `<text x="${tx}" y="${ty}"${hebrew.test(label) ? ' direction="rtl"' : ''}>${safe(label)}</text>`}</g>`
+      return `<g class="n"${isBehind ? '' : ` id="n${i}"`} opacity="${isOn && !near.has(n.id) ? 0.2 : 1}">${isBehind ? '' : `<animateTransform attributeName="transform" type="translate" values="0 0;0 ${LIFT};0 0;0 -${LIFT};0 0" ${pace(n.id)}/><circle cx="${x}" cy="${y}" r="${r + 4}" fill="transparent"/>`}${shape}${n.id === picked ? `<circle cx="${x}" cy="${y}" r="${r + 3}" fill="none" stroke="${TOPIC}" stroke-width="1.2"/>` : ''}${isBehind || !named ? '' : `<text x="${tx}" y="${ty}"${hebrew.test(label) ? ' direction="rtl"' : ''}>${safe(label)}</text>`}</g>`
     })
     .reverse()
 
@@ -182,6 +182,6 @@ text{font:${font}px system-ui,sans-serif;fill:#f4efe6;text-anchor:middle;paint-o
 @keyframes turn{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.sky{animation:none}}
 </style><radialGradient id="core"><stop offset="0" stop-color="#ffe3c2" stop-opacity=".3"/><stop offset=".35" stop-color="#8f9be0" stop-opacity=".13"/><stop offset="1" stop-color="#8f9be0" stop-opacity="0"/></radialGradient>
-<rect x="${left}" y="${top}" width="${across}" height="${down}" rx="${isBehind ? 0 : 10}" fill="#0a0d18"/><g${isTall ? ' transform="matrix(0 1 1 0 0 0)"' : ''}><ellipse cx="200" cy="148" rx="190" ry="120" fill="url(#core)"/><g${isBehind ? ' transform="translate(-130 -96.2) scale(1.65)"' : ''}><g class="sky">${isBehind ? SMALL_STARS : STARS}</g></g></g>${clouds(graph)}
+<rect x="${left}" y="${top}" width="${across}" height="${down}" rx="${isBehind ? 0 : 10}" fill="#0a0d18"/><g${isTall ? ' transform="matrix(0 1 1 0 0 0)"' : ''}><ellipse cx="200" cy="148" rx="190" ry="120" fill="url(#core)"/><g${isBehind ? ' transform="translate(-130 -96.2) scale(1.65)"' : ''}><g${isBehind ? '' : ' class="sky"'}>${isBehind ? SMALL_STARS : STARS}</g></g></g>${clouds(graph)}
 <g opacity="${isBehind ? 0.7 : 1}">${lines.join('')}${drawn.join('')}${tips.join('')}</g></svg>`
 }
