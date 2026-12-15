@@ -67,8 +67,9 @@ test('behind the chat the map is drawn with no names', async ($, on) => {
     const ui = await $.ui.mount({ plugin: 'chat-brain', component: 'Backdrop', requestId: 'b', surface, props: { scene: 'chat-galaxy', plugin: 'chat-brain', glass: false } } as never)
     const drawn = JSON.stringify((await ui.find({ type: 'Svg' }))?.props)
     expect(drawn).toMatch(/slice/)
-    // Behind the whole chat nothing moves: hundreds of animations under the blur hung the app.
+    // Nothing moves: the app redraws a moving picture whole, and the galaxy hung it.
     expect(drawn).not.toMatch(/<animate|class="sky"/)
+    expect(drawn).toMatch(/animation:none!important/)
     expect(drawn.includes('<text')).toBe(false)
     await ui.unmount()
   }

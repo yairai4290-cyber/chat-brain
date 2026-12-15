@@ -48,16 +48,6 @@ export const search = (graph: Graph, words: string) => {
 const safe = (s: string) => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
 const short = (s: string, most = 32) => (s.length > most ? `${s.slice(0, most - 1)}…` : s)
 
-// A dot and the ends of its lines rise and sink together, so nothing comes loose.
-const LIFT = 3.5
-const pace = (id: string) => {
-  const seed = [...id].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 997, 7)
-
-  return `dur="${9 + (seed % 6)}s" begin="-${seed % 14}s" repeatCount="indefinite"`
-}
-const float = (end: 'y1' | 'y2', y: number, id: string) =>
-  `<animate attributeName="${end}" values="${y};${y + LIFT};${y};${y - LIFT};${y}" ${pace(id)}/>`
-
 // Two arms of small stars around a bright middle, the same on every drawing.
 const STARS = Array.from({ length: 190 }, (_, i) => {
   const far = i < 130
@@ -131,7 +121,7 @@ export const brain = (wide: Graph, picked: string | null, isTall = false, isBehi
       const lit = isOn && (a === picked || b === picked)
       const color = colorOf(graph, nodeOf(graph, b)!)
 
-      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${(lit ? 1.6 : 0.7) * thin}" opacity="${lit ? 0.95 : isOn ? 0.08 : 0.38}"${kind === 'code' ? ' stroke-dasharray="3 2"' : ''}>${isBehind ? '' : float('y1', y1, a) + float('y2', y2, b)}</line>`
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${(lit ? 1.6 : 0.7) * thin}" opacity="${lit ? 0.95 : isOn ? 0.08 : 0.38}"${kind === 'code' ? ' stroke-dasharray="3 2"' : ''}></line>`
     })
 
   // The card under the pointer. All cards come after all dots, so none is covered.
@@ -169,7 +159,7 @@ export const brain = (wide: Graph, picked: string | null, isTall = false, isBehi
         ? `<rect x="${x - r * 0.75}" y="${y - r * 0.75}" width="${r * 1.5}" height="${r * 1.5}" transform="rotate(45 ${x} ${y})" fill="${color}"/>`
         : `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
 
-      return `<g class="n"${isBehind ? '' : ` id="n${i}"`} opacity="${isOn && !near.has(n.id) ? 0.2 : 1}">${isBehind ? '' : `<animateTransform attributeName="transform" type="translate" values="0 0;0 ${LIFT};0 0;0 -${LIFT};0 0" ${pace(n.id)}/><circle cx="${x}" cy="${y}" r="${r + 4}" fill="transparent"/>`}${shape}${n.id === picked ? `<circle cx="${x}" cy="${y}" r="${r + 3}" fill="none" stroke="${TOPIC}" stroke-width="1.2"/>` : ''}${isBehind || !named ? '' : `<text x="${tx}" y="${ty}"${hebrew.test(label) ? ' direction="rtl"' : ''}>${safe(label)}</text>`}</g>`
+      return `<g class="n"${isBehind ? '' : ` id="n${i}"`} opacity="${isOn && !near.has(n.id) ? 0.2 : 1}">${isBehind ? '' : `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="transparent"/>`}${shape}${n.id === picked ? `<circle cx="${x}" cy="${y}" r="${r + 3}" fill="none" stroke="${TOPIC}" stroke-width="1.2"/>` : ''}${isBehind || !named ? '' : `<text x="${tx}" y="${ty}"${hebrew.test(label) ? ' direction="rtl"' : ''}>${safe(label)}</text>`}</g>`
     })
     .reverse()
 
@@ -178,10 +168,8 @@ export const brain = (wide: Graph, picked: string | null, isTall = false, isBehi
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left} ${top} ${across} ${down}" preserveAspectRatio="xMidYMid ${isBehind ? 'slice' : 'meet'}"><style>
 text{font:${font}px system-ui,sans-serif;fill:#f4efe6;text-anchor:middle;paint-order:stroke;stroke:#0a0d18;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .n:hover{opacity:1}.t{visibility:hidden;pointer-events:none}.t text{stroke:none}${tips.map((_, i) => `#n${i}:hover~#t${i}`).join()}{visibility:visible}
-.sky{transform-origin:200px 148px;animation:turn 240s linear infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.sky{animation:none}}
+*{animation:none!important}
 </style><radialGradient id="core"><stop offset="0" stop-color="#ffe3c2" stop-opacity=".3"/><stop offset=".35" stop-color="#8f9be0" stop-opacity=".13"/><stop offset="1" stop-color="#8f9be0" stop-opacity="0"/></radialGradient>
-<rect x="${left}" y="${top}" width="${across}" height="${down}" rx="${isBehind ? 0 : 10}" fill="#0a0d18"/><g${isTall ? ' transform="matrix(0 1 1 0 0 0)"' : ''}><ellipse cx="200" cy="148" rx="190" ry="120" fill="url(#core)"/><g${isBehind ? ' transform="translate(-130 -96.2) scale(1.65)"' : ''}><g${isBehind ? '' : ' class="sky"'}>${isBehind ? SMALL_STARS : STARS}</g></g></g>${clouds(graph)}
+<rect x="${left}" y="${top}" width="${across}" height="${down}" rx="${isBehind ? 0 : 10}" fill="#0a0d18"/><g${isTall ? ' transform="matrix(0 1 1 0 0 0)"' : ''}><ellipse cx="200" cy="148" rx="190" ry="120" fill="url(#core)"/><g${isBehind ? ' transform="translate(-130 -96.2) scale(1.65)"' : ''}>${isBehind ? SMALL_STARS : STARS}</g></g>${clouds(graph)}
 <g opacity="${isBehind ? 0.7 : 1}">${lines.join('')}${drawn.join('')}${tips.join('')}</g></svg>`
 }

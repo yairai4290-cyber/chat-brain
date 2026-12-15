@@ -1,6 +1,6 @@
 # chat-brain
 
-A mod for Claude Code that draws your conversation as a floating galaxy, behind the chat.
+A mod for Claude Code that draws your conversation as a galaxy, behind the chat.
 
 - Every dot is a file or a tool, coloured by the folder it belongs to. Every diamond is something you asked for.
 - A full line means a request touched a file. A dashed line means one file imports another.
